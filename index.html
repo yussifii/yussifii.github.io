@@ -112,12 +112,48 @@
       margin-bottom: 10px;
       gap: 10px;
     }
-    .gameplay {
+    .preview-link {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      border-radius: 8px;
+      margin: 4px 0 16px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .preview-link img {
       display: block;
       width: 100%;
       height: auto;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .preview-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      background: rgba(11, 14, 20, 0.88);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 10px 18px;
       border-radius: 8px;
-      margin: 4px 0 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .preview-link:hover img,
+    .preview-link:focus-visible img {
+      transform: scale(1.02);
+      filter: brightness(0.62);
+    }
+    .preview-link:hover .preview-badge,
+    .preview-link:focus-visible .preview-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%);
     }
     .card h3 {
       font-size: 1.2rem;
@@ -197,7 +233,10 @@
               <h3>The Dying Dawn</h3>
               <span class="status">In Development</span>
             </div>
-            <img class="gameplay" src="northwatch-watcher.webp" alt="An archer stands beside the Corrupted Watcher’s marked attack zone in Northwatch." width="1365" height="744" />
+            <a href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener noreferrer" class="preview-link" title="View on itch.io">
+              <img src="screenshot.png" alt="The Dying Dawn Gameplay Screenshot">
+              <span class="preview-badge">View on itch.io →</span>
+            </a>
             <p>
               Explore the road to Northwatch solo or with a friend. Trade with the village blacksmith, then face the Corrupted Watcher as a Warrior or Archer.
             </p>
