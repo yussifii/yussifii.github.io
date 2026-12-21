@@ -653,7 +653,7 @@
         canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const target = w < 640 ? 24 : 46;
+        const target = w < 640 ? 24 : 70;
         if (embers.length < target) {
           while (embers.length < target) embers.push(createEmber(true));
         } else if (embers.length > target) {
