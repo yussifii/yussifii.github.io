@@ -906,5 +906,54 @@
       if (e.key === "ArrowRight") showSlide(currentIndex + 1);
     });
   </script>
+
+  <script>
+    // GoatCounter click & guide event tracking
+    (function () {
+      function track(path, title) {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: path,
+            title: title,
+            event: true
+          });
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        const link = e.target.closest("a[href]");
+        if (!link) return;
+        const href = link.getAttribute("href") || "";
+
+        if (href.includes("yussifii.itch.io")) {
+          if (link.closest("header")) track("click/itch-header", "itch.io (Header)");
+          else if (link.classList.contains("preview-link")) track("click/itch-hero-image", "itch.io (Main Menu Image)");
+          else if (href.includes("/devlog/")) track("click/itch-devlog", "v0.1.5 Devlog");
+          else track("click/itch-card", "itch.io (Card Link)");
+        } else if (href.includes("youtube.com") || href.includes("youtu.be")) {
+          const isHeader = Boolean(link.closest("header"));
+          track(isHeader ? "click/youtube-header" : "click/trailer",
+                isHeader ? "YouTube (Header)" : "Watch Trailer");
+        } else if (href.includes("instagram.com")) {
+          track("click/instagram", "Instagram Click");
+        } else if (href.includes("tiktok.com")) {
+          track("click/tiktok", "TikTok Click");
+        } else if (href.includes("github.com/yussifii/the-dying-dawn-updates")) {
+          track("click/releases", "Updates & Releases Click");
+        } else if (href.includes("github.com/yussifii")) {
+          track("click/github", "GitHub Click");
+        } else if (href.startsWith("mailto:")) {
+          track("click/email", href.includes("Feedback") ? "Feedback Email" : "Contact Email");
+        }
+      });
+
+      const guide = document.querySelector("details.guide");
+      if (guide) {
+        guide.addEventListener("toggle", function () {
+          if (guide.open) track("open/quick-guide", "Opened Quick Guide");
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
