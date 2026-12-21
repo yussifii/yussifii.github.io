@@ -168,10 +168,24 @@
     .card-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       margin-bottom: 14px;
       gap: 12px;
       flex-wrap: wrap;
+    }
+    .card-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-playtest {
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
     }
     .eyebrow {
       font-size: 0.72rem;
@@ -332,16 +346,88 @@
     .card-links {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 16px;
       font-size: 0.92rem;
     }
-    .card-links a {
+    .card-links > a,
+    .dropdown-toggle {
       color: var(--accent);
       text-decoration: none;
       font-weight: 600;
     }
-    .card-links a:hover {
+    .card-links > a:hover,
+    .dropdown-toggle:hover {
       text-decoration: underline;
+    }
+
+    /* Updates & Releases dropdown */
+    .links-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-toggle {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dropdown-toggle .caret {
+      font-size: 0.8em;
+      transition: transform 0.18s ease;
+    }
+    .links-dropdown.open .dropdown-toggle .caret {
+      transform: rotate(180deg);
+    }
+    .dropdown-menu {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 10px);
+      min-width: 245px;
+      max-width: calc(100vw - 64px);
+      background: #131822;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 10px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      z-index: 20;
+    }
+    .links-dropdown.open .dropdown-menu {
+      display: flex;
+    }
+    .dropdown-menu a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu a span small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 400;
+      margin-top: 1px;
+    }
+    .dropdown-menu a:hover,
+    .dropdown-menu a:focus-visible {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+      outline: none;
     }
 
     /* Gameplay GIF grid */
@@ -532,115 +618,115 @@
       .lightbox-prev { left: calc(50% - 52px); }
       .lightbox-next { right: calc(50% - 52px); }
     }
-  .guide {
-  background: #11161d;
-  border: 1px solid #534837;
-  border-radius: 12px;
-  overflow: hidden;
-}
+    .guide {
+      background: #11161d;
+      border: 1px solid #534837;
+      border-radius: 12px;
+      overflow: hidden;
+    }
 
-.guide summary {
-  justify-content: flex-start;
-  gap: 12px;
-  padding: 15px 18px;
-  background: linear-gradient(100deg, #2a251e, #171a20 72%);
-  color: #f2e4ca;
-  font-size: 1rem;
-}
+    .guide summary {
+      justify-content: flex-start;
+      gap: 12px;
+      padding: 15px 18px;
+      background: linear-gradient(100deg, #2a251e, #171a20 72%);
+      color: #f2e4ca;
+      font-size: 1rem;
+    }
 
-.guide summary small {
-  color: var(--gold);
-  font-size: 0.76rem;
-  font-weight: 500;
-}
+    .guide summary small {
+      color: var(--gold);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
 
-.guide summary::after {
-  margin-left: auto;
-}
+    .guide summary::after {
+      margin-left: auto;
+    }
 
-.guide summary:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: -4px;
-}
+    .guide summary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -4px;
+    }
 
-.guide-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 0;
-  padding: 0;
-  color: #b9c1ca;
-  font-size: 0.92rem;
-}
+    .guide-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 0;
+      padding: 0;
+      color: #b9c1ca;
+      font-size: 0.92rem;
+    }
 
-.guide-panel {
-  padding: 20px;
-}
+    .guide-panel {
+      padding: 20px;
+    }
 
-.guide-panel + .guide-panel {
-  border-left: 1px solid var(--border);
-}
+    .guide-panel + .guide-panel {
+      border-left: 1px solid var(--border);
+    }
 
-.guide-panel h4 {
-  margin-bottom: 14px;
-  color: var(--gold);
-  font-size: 1rem;
-}
+    .guide-panel h4 {
+      margin-bottom: 14px;
+      color: var(--gold);
+      font-size: 1rem;
+    }
 
-.guide-body .guide-stops {
-  list-style: none;
-  padding: 0;
-  gap: 18px;
-}
+    .guide-body .guide-stops {
+      list-style: none;
+      padding: 0;
+      gap: 18px;
+    }
 
-.guide-stops strong {
-  display: block;
-  margin-bottom: 3px;
-  color: var(--text);
-}
+    .guide-stops strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
 
-.guide-controls > div {
-  display: grid;
-  grid-template-columns: 4.3rem minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px;
-  padding: 5px 0;
-  border-bottom: 1px solid var(--border);
-}
+    .guide-controls > div {
+      display: grid;
+      grid-template-columns: 4.3rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 8px;
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
 
-.guide-controls > div:last-child {
-  border-bottom: 0;
-}
+    .guide-controls > div:last-child {
+      border-bottom: 0;
+    }
 
-.guide kbd {
-  padding: 1px 6px;
-  border: 1px solid #46505d;
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  background: #222932;
-  color: #eef1f4;
-  white-space: nowrap;
-}
+    .guide kbd {
+      padding: 1px 6px;
+      border: 1px solid #46505d;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: #222932;
+      color: #eef1f4;
+      white-space: nowrap;
+    }
 
-@media (max-width: 700px) {
-  .guide-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
+    @media (max-width: 700px) {
+      .guide-body {
+        grid-template-columns: minmax(0, 1fr);
+      }
 
-  .guide-panel {
-    padding: 16px;
-  }
+      .guide-panel {
+        padding: 16px;
+      }
 
-  .guide-panel + .guide-panel {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-  }
+      .guide-panel + .guide-panel {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
 
-  .guide summary {
-    flex-wrap: wrap;
-    gap: 7px;
-    padding: 12px;
-  }
-}  
+      .guide summary {
+        flex-wrap: wrap;
+        gap: 7px;
+        padding: 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -674,11 +760,14 @@
               <div class="eyebrow">The Hollow Crown</div>
               <h3 class="game-title">The Dying Dawn</h3>
             </div>
-            <span class="status">v0.1.5 Playtest</span>
+            <div class="card-header-actions">
+              <span class="status">v0.1.5 Playtest</span>
+              <a class="btn btn-primary btn-playtest" href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener">Playtest Now →</a>
+            </div>
           </div>
-          <a href="https://yussifii.itch.io" target="_blank" rel="noopener noreferrer" class="preview-link" title="View on itch.io">
+          <a href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener noreferrer" class="preview-link" title="Play on itch.io">
             <img src="Main%20Menu.png" alt="The Dying Dawn main menu with the lit Herbal Infirmary at night">
-            <span class="preview-badge">View on itch.io →</span>
+            <span class="preview-badge">Play on itch.io →</span>
           </a>
           <p>
             No word has come from Northwatch. On the way there, the road splits between the village rooftops and a path leading to a cave. Play solo or in two-player online co-op as a Warrior or Archer, ride Rowan across the frontier, craft planks in the village, and face the Corrupted Watcher.
@@ -691,68 +780,83 @@
             <span class="tag">Woodcutting &amp; Crafting</span>
           </div>
 
-<details class="guide">
-  <summary>
-    <span>Quick Guide &amp; Controls</span>
-    <small>v0.1.5</small>
-  </summary>
+          <details class="guide">
+            <summary>
+              <span>Quick Guide &amp; Controls</span>
+              <small>v0.1.5</small>
+            </summary>
 
-  <div class="guide-body">
-    <div class="guide-panel">
-      <h4>Your first steps in Northwatch</h4>
+            <div class="guide-body">
+              <div class="guide-panel">
+                <h4>Your first steps in Northwatch</h4>
 
-      <ul class="guide-stops">
-        <li>
-          <strong>Find the village</strong>
-          At the old bridge, follow the sign to the left for the village.
-          Speak to the guard to pick up the missing courier’s trail.
-          The path on the right leads to the cave.
-        </li>
-        <li>
-          <strong>Turn logs into planks</strong>
-          Equip an axe and strike the log at the woodcutter’s block.
-          Take a split log to the Sawyer and press <kbd>V</kbd>
-          to trade it for two planks.
-        </li>
-        <li>
-          <strong>Survive your first fight</strong>
-          As a Warrior, hold the right mouse button to guard with your
-          shield. As an Archer, use it to aim your bow.
-          Both classes can dodge with <kbd>Space</kbd>.
-        </li>
-        <li>
-          <strong>Collect your loot</strong>
-          Walk up to a drop and press <kbd>F</kbd> when its name appears.
-          In online co-op, each player collects their own combat loot.
-        </li>
-      </ul>
-    </div>
+                <ul class="guide-stops">
+                  <li>
+                    <strong>Find the village</strong>
+                    At the old bridge, follow the sign to the left for the village.
+                    Speak to the guard to pick up the missing courier’s trail.
+                    The path on the right leads to the cave.
+                  </li>
+                  <li>
+                    <strong>Turn logs into planks</strong>
+                    Equip an axe and strike the log at the woodcutter’s block.
+                    Take a split log to the Sawyer and press <kbd>V</kbd>
+                    to trade it for two planks.
+                  </li>
+                  <li>
+                    <strong>Survive your first fight</strong>
+                    As a Warrior, hold the right mouse button to guard with your
+                    shield. As an Archer, use it to aim your bow.
+                    Both classes can dodge with <kbd>Space</kbd>.
+                  </li>
+                  <li>
+                    <strong>Collect your loot</strong>
+                    Walk up to a drop and press <kbd>F</kbd> when its name appears.
+                    In online co-op, each player collects their own combat loot.
+                  </li>
+                </ul>
+              </div>
 
-    <div class="guide-panel">
-      <h4>Keyboard controls</h4>
+              <div class="guide-panel">
+                <h4>Keyboard controls</h4>
 
-      <dl class="guide-controls">
-        <div><dt><kbd>WASD</kbd></dt><dd>Move</dd></div>
-        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
-        <div><dt><kbd>Space</kbd></dt><dd>Dodge</dd></div>
-        <div><dt><kbd>Tab</kbd></dt><dd>Lock on to an enemy</dd></div>
-        <div><dt><kbd>X</kbd></dt><dd>Switch weapon sets</dd></div>
-        <div><dt><kbd>F</kbd></dt><dd>Pick up the highlighted item</dd></div>
-        <div><dt><kbd>G</kbd></dt><dd>Talk to a villager or guard</dd></div>
-        <div><dt><kbd>H</kbd></dt><dd>Mount or dismount Rowan</dd></div>
-        <div><dt><kbd>J</kbd></dt><dd>Customize Rowan</dd></div>
-        <div><dt><kbd>V</kbd></dt><dd>Trade with the Sawyer</dd></div>
-        <div><dt><kbd>I</kbd></dt><dd>Open inventory</dd></div>
-        <div><dt><kbd>C</kbd></dt><dd>Open character stats</dd></div>
-        <div><dt><kbd>K</kbd></dt><dd>Open the skill tree</dd></div>
-      </dl>
-    </div>
-  </div>
-</details>
+                <dl class="guide-controls">
+                  <div><dt><kbd>WASD</kbd></dt><dd>Move</dd></div>
+                  <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+                  <div><dt><kbd>Space</kbd></dt><dd>Dodge</dd></div>
+                  <div><dt><kbd>Tab</kbd></dt><dd>Lock on to an enemy</dd></div>
+                  <div><dt><kbd>X</kbd></dt><dd>Switch weapon sets</dd></div>
+                  <div><dt><kbd>F</kbd></dt><dd>Pick up the highlighted item</dd></div>
+                  <div><dt><kbd>G</kbd></dt><dd>Talk to a villager or guard</dd></div>
+                  <div><dt><kbd>H</kbd></dt><dd>Mount or dismount Rowan</dd></div>
+                  <div><dt><kbd>J</kbd></dt><dd>Customize Rowan</dd></div>
+                  <div><dt><kbd>V</kbd></dt><dd>Trade with the Sawyer</dd></div>
+                  <div><dt><kbd>I</kbd></dt><dd>Open inventory</dd></div>
+                  <div><dt><kbd>C</kbd></dt><dd>Open character stats</dd></div>
+                  <div><dt><kbd>K</kbd></dt><dd>Open the skill tree</dd></div>
+                </dl>
+              </div>
+            </div>
+          </details>
         </div>
         <div class="card-links">
-          <a href="https://yussifii.itch.io" target="_blank" rel="noopener">itch.io →</a>
-          <a href="https://github.com/yussifii/the-dying-dawn-updates/releases" target="_blank" rel="noopener">Updates &amp; Releases →</a>
+          <a href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener">Play on itch.io →</a>
+          <div class="links-dropdown" id="updates-dropdown">
+            <button type="button" class="dropdown-toggle" id="updates-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="updates-menu">
+              Updates &amp; Releases <span class="caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-menu" id="updates-menu" role="menu">
+              <a role="menuitem" href="https://github.com/yussifii/the-dying-dawn-updates/releases" target="_blank" rel="noopener">
+                <span>GitHub Releases<small>Builds &amp; patch notes</small></span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a role="menuitem" href="https://yussifii.itch.io/the-dying-dawn/devlog/1883267/the-dying-dawn-v015-the-first-public-playtest-is-live" target="_blank" rel="noopener">
+                <span>v0.1.5 Devlog<small>itch.io announcement</small></span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+          <a href="https://youtube.com/shorts/HX3wzhu8Gvo" target="_blank" rel="noopener">Watch Trailer →</a>
           <a href="mailto:yussifii.dev@gmail.com?subject=The%20Dying%20Dawn%20v0.1.5%20Feedback">Send Feedback →</a>
         </div>
       </div>
@@ -1052,6 +1156,38 @@
       if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
       if (e.key === "ArrowRight") showSlide(currentIndex + 1);
     });
+
+    // Updates & Releases dropdown
+    (function () {
+      const dropdown = document.getElementById("updates-dropdown");
+      const toggle = document.getElementById("updates-toggle");
+      if (!dropdown || !toggle) return;
+
+      function setOpen(open) {
+        dropdown.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!dropdown.classList.contains("open"));
+      });
+
+      dropdown.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => setOpen(false));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!dropdown.contains(e.target)) setOpen(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dropdown.classList.contains("open")) {
+          setOpen(false);
+          toggle.focus();
+        }
+      });
+    })();
   </script>
 
   <script>
@@ -1074,6 +1210,7 @@
 
         if (href.includes("yussifii.itch.io")) {
           if (link.closest("header")) track("click/itch-header", "itch.io (Header)");
+          else if (link.classList.contains("btn-playtest")) track("click/itch-playtest-btn", "Playtest Now Button");
           else if (link.classList.contains("preview-link")) track("click/itch-hero-image", "itch.io (Main Menu Image)");
           else if (href.includes("/devlog/")) track("click/itch-devlog", "v0.1.5 Devlog");
           else track("click/itch-card", "itch.io (Card Link)");
