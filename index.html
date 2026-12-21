@@ -865,6 +865,13 @@
             </div>
           </details>
         </div>
+
+            <div class="guide-coop">
+              Bringing a friend to Northwatch? Follow the <strong>How to play online co-op</strong> guide on the
+              <a href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener">game page</a>.
+            </div>
+          </details>
+        </div>
         <div class="card-links">
           <a href="https://yussifii.itch.io/the-dying-dawn" target="_blank" rel="noopener">Play on itch.io →</a>
           <div class="links-dropdown" id="updates-dropdown">
@@ -1238,6 +1245,7 @@
           if (link.closest("header")) track("click/itch-header", "itch.io (Header)");
           else if (link.classList.contains("btn-playtest")) track("click/itch-playtest-btn", "Playtest Now Button");
           else if (link.classList.contains("preview-link")) track("click/itch-hero-image", "itch.io (Main Menu Image)");
+          else if (link.closest(".guide-coop")) track("click/itch-coop-guide", "itch.io (Co-op Guide Link)");
           else if (href.includes("/devlog/")) track("click/itch-devlog", "v0.1.5 Devlog");
           else track("click/itch-card", "itch.io (Card Link)");
         } else if (href.includes("youtube.com") || href.includes("youtu.be")) {
