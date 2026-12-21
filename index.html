@@ -530,6 +530,115 @@
       .lightbox-prev { left: calc(50% - 52px); }
       .lightbox-next { right: calc(50% - 52px); }
     }
+  .guide {
+  background: #11161d;
+  border: 1px solid #534837;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.guide summary {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 15px 18px;
+  background: linear-gradient(100deg, #2a251e, #171a20 72%);
+  color: #f2e4ca;
+  font-size: 1rem;
+}
+
+.guide summary small {
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.guide summary::after {
+  margin-left: auto;
+}
+
+.guide summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+}
+
+.guide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  color: #b9c1ca;
+  font-size: 0.92rem;
+}
+
+.guide-panel {
+  padding: 20px;
+}
+
+.guide-panel + .guide-panel {
+  border-left: 1px solid var(--border);
+}
+
+.guide-panel h4 {
+  margin-bottom: 14px;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.guide-body .guide-stops {
+  list-style: none;
+  padding: 0;
+  gap: 18px;
+}
+
+.guide-stops strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.guide-controls > div {
+  display: grid;
+  grid-template-columns: 4.3rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-controls > div:last-child {
+  border-bottom: 0;
+}
+
+.guide kbd {
+  padding: 1px 6px;
+  border: 1px solid #46505d;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #222932;
+  color: #eef1f4;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .guide-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .guide-panel {
+    padding: 16px;
+  }
+
+  .guide-panel + .guide-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .guide summary {
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px;
+  }
+}  
   </style>
 </head>
 <body>
@@ -580,28 +689,64 @@
             <span class="tag">Woodcutting &amp; Crafting</span>
           </div>
 
-          <details class="guide">
-            <summary>Quick Guide &amp; Controls (v0.1.5)</summary>
-            <div class="guide-body">
-              <div>
-                <h4>In This Playtest</h4>
-                <ul>
-                  <li>Pick Warrior (sword &amp; shield) or Archer (bow)</li>
-                  <li>Solo or two-player online co-op on Windows</li>
-                  <li>Village work, road skirmishes, and Corrupted Watcher boss fight</li>
-                </ul>
-              </div>
-              <div>
-                <h4>Key Controls</h4>
-                <ul>
-                  <li><kbd>G</kbd> Talk to NPCs and guards</li>
-                  <li><kbd>H</kbd> Ride / dismount Rowan (uses stamina)</li>
-                  <li><kbd>J</kbd> Customize Rowan</li>
-                  <li><kbd>V</kbd> Trade with the Sawyer (1 split log → 2 planks)</li>
-                </ul>
-              </div>
-            </div>
-          </details>
+<details class="guide">
+  <summary>
+    <span>Quick Guide &amp; Controls</span>
+    <small>v0.1.5</small>
+  </summary>
+
+  <div class="guide-body">
+    <div class="guide-panel">
+      <h4>Your first steps in Northwatch</h4>
+
+      <ul class="guide-stops">
+        <li>
+          <strong>Find the village</strong>
+          At the old bridge, follow the sign to the left for the village.
+          Speak to the guard to pick up the missing courier’s trail.
+          The path on the right leads to the cave.
+        </li>
+        <li>
+          <strong>Turn logs into planks</strong>
+          Equip an axe and strike the log at the woodcutter’s block.
+          Take a split log to the Sawyer and press <kbd>V</kbd>
+          to trade it for two planks.
+        </li>
+        <li>
+          <strong>Survive your first fight</strong>
+          As a Warrior, hold the right mouse button to guard with your
+          shield. As an Archer, use it to aim your bow.
+          Both classes can dodge with <kbd>Space</kbd>.
+        </li>
+        <li>
+          <strong>Collect your loot</strong>
+          Walk up to a drop and press <kbd>F</kbd> when its name appears.
+          In online co-op, each player collects their own combat loot.
+        </li>
+      </ul>
+    </div>
+
+    <div class="guide-panel">
+      <h4>Keyboard controls</h4>
+
+      <dl class="guide-controls">
+        <div><dt><kbd>WASD</kbd></dt><dd>Move</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Dodge</dd></div>
+        <div><dt><kbd>Tab</kbd></dt><dd>Lock on to an enemy</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Switch weapon sets</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Pick up the highlighted item</dd></div>
+        <div><dt><kbd>G</kbd></dt><dd>Talk to a villager or guard</dd></div>
+        <div><dt><kbd>H</kbd></dt><dd>Mount or dismount Rowan</dd></div>
+        <div><dt><kbd>J</kbd></dt><dd>Customize Rowan</dd></div>
+        <div><dt><kbd>V</kbd></dt><dd>Trade with the Sawyer</dd></div>
+        <div><dt><kbd>I</kbd></dt><dd>Open inventory</dd></div>
+        <div><dt><kbd>C</kbd></dt><dd>Open character stats</dd></div>
+        <div><dt><kbd>K</kbd></dt><dd>Open the skill tree</dd></div>
+      </dl>
+    </div>
+  </div>
+</details>
         </div>
         <div class="card-links">
           <a href="https://yussifii.itch.io" target="_blank" rel="noopener">itch.io →</a>
